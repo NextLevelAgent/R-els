@@ -1,0 +1,11 @@
+name: Approuver un lot
+# Attend le oui du propriétaire (environnement « approbation », relecteur obligatoire).
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  approuver:
+    runs-on: ubuntu-latest
+    environment: approbation
+    steps:
+      - run: echo "Lot approuvé au commit $GITHUB_SHA."

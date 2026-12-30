@@ -1,0 +1,28 @@
+name: Publier le Reel du jour
+on:
+  schedule:
+    - cron: '17 16 * * *' # 11 h 17 à Montréal l'hiver, 12 h 17 l'été
+permissions:
+  contents: write # noter dans etat.json ce qui est sorti
+  actions: read # lire l'approbation
+concurrency:
+  group: publier
+  cancel-in-progress: false
+jobs:
+  publier:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: publication
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "reels"
+          git config user.email "reels@users.noreply.github.com"
+          node outils/tournee.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          INSTAGRAM_JETON: ${{ secrets.INSTAGRAM_JETON }}
+          APPROBATEUR: InfiniteHoldcoin
+          COMPTE: nextlevelagent.ia
+          ADRESSE_PAGES: https://nextlevelagent.github.io/R-els
