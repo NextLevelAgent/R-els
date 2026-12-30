@@ -2,7 +2,7 @@
 // approuvé par le propriétaire dans GitHub. Aucun secret ni statistique dans la sortie.
 import { createHash } from 'node:crypto';
 
-export const HOTE = 'https://graph.instagram.com/v26.0';
+export const HOTE = 'https://graph.facebook.com/v26.0';
 const FUSEAU = 'America/Montreal';
 
 export class Refus extends Error {}
@@ -74,10 +74,14 @@ export async function publier({ reel, ig, compte, adresseVideo, lireVideoLocale,
   if (empreinte(await lireVideoLocale(reel.video)) !== reel.sha256) throw new Refus(`${reel.id} : la vidéo n'est plus celle qui a été approuvée.`);
   if (empreinte(await lireVideoEnLigne(adresseVideo)) !== reel.sha256) throw new Refus(`${reel.id} : la vidéo en ligne n'est pas celle qui a été approuvée.`);
 
-  const moi = await ig('GET', '/me', { fields: 'user_id,username' });
+  // Unified Login : la clé donne la liste des comptes qu'elle ouvre. Un seul est permis.
+  const comptes = (await ig('GET', '/me/assigned_instagram_accounts')).data ?? [];
+  if (comptes.length !== 1) throw new Refus(`La clé doit ouvrir un seul compte Instagram, elle en ouvre ${comptes.length}.`);
+  const moi = await ig('GET', `/${comptes[0].id}`, { fields: 'username' });
   if (moi.username !== compte) throw new Refus("La clé n'ouvre pas le bon compte Instagram.");
+  const idCompte = comptes[0].id;
 
-  const boite = await ig('POST', `/${moi.user_id}/media`, {
+  const boite = await ig('POST', `/${idCompte}/media`, {
     media_type: 'REELS',
     video_url: adresseVideo,
     caption: reel.legende,
@@ -93,7 +97,7 @@ export async function publier({ reel, ig, compte, adresseVideo, lireVideoLocale,
 
   // Noté AVANT l'envoi : si la suite casse, le prochain passage s'arrête au lieu de publier deux fois.
   await noter(reel.id, { etat: 'en_cours' });
-  const media = await ig('POST', `/${moi.user_id}/media_publish`, { creation_id: boite.id });
+  const media = await ig('POST', `/${idCompte}/media_publish`, { creation_id: boite.id });
   await noter(reel.id, { etat: 'publie', media: media.id });
 
   const vu = await ig('GET', `/${media.id}`, { fields: 'permalink,is_ai_generated' });

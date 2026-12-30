@@ -6,11 +6,12 @@ const video = Buffer.from('video');
 const base = { id: 'toit-1', date: '2027-01-05', video: 'videos/toit-1.mp4', sha256: empreinte(video), legende: 'Texte. Démonstration.', etiquette_ia: true };
 const octets = Buffer.from(JSON.stringify({ reels: [base] }));
 
-function scene({ statuts = ['FINISHED'], username = 'nextlevelagent.ia', etiquetteVue = true, publieCasse = false, local = video, enLigne = video } = {}) {
+function scene({ statuts = ['FINISHED'], username = 'nextlevelagent.ia', etiquetteVue = true, publieCasse = false, local = video, enLigne = video, comptes = [{ id: '9' }] } = {}) {
   const appels = [], notes = [];
   const ig = async (m, c, p) => {
     appels.push([m, c, p]);
-    if (c === '/me') return { user_id: '9', username };
+    if (c === '/me/assigned_instagram_accounts') return { data: comptes };
+    if (c === '/9') return { username };
     if (c === '/9/media') return { id: 'b1' };
     if (c === '/b1') return { status_code: statuts.length > 1 ? statuts.shift() : statuts[0] };
     if (c === '/9/media_publish') { if (publieCasse) throw new Error('coupure'); return { id: 'm1' }; }
@@ -37,7 +38,7 @@ test('vidéo changée après le oui, ici ou en ligne : rien ne part', async () =
   }
 });
 test('mauvais compte ou vidéo refusée : rien ne part', async () => {
-  for (const o of [{ username: 'compte.perso' }, { statuts: ['ERROR'] }, { statuts: ['IN_PROGRESS'] }]) {
+  for (const o of [{ username: 'compte.perso' }, { comptes: [] }, { comptes: [{ id: '9' }, { id: '10' }] }, { statuts: ['ERROR'] }, { statuts: ['IN_PROGRESS'] }]) {
     const s = scene(o);
     await assert.rejects(s.lancer());
     assert.equal(s.sorti(), false);
@@ -81,5 +82,5 @@ test('une erreur de Meta ne laisse jamais voir la clé ni le message', async () 
     assert.ok(!String(u).includes('CLE-SECRETE'));
     return new Response(JSON.stringify({ error: { code: 190, message: 'token CLE-SECRETE' } }), { status: 400 });
   } });
-  await assert.rejects(ig('GET', '/me'), (e) => !e.message.includes('CLE-SECRETE') && /190/.test(e.message));
+  await assert.rejects(ig('GET', '/me/assigned_instagram_accounts'), (e) => !e.message.includes('CLE-SECRETE') && /190/.test(e.message));
 });
