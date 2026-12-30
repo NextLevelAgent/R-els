@@ -91,7 +91,7 @@ elif moteur == "qwen-dessin":
 
 elif moteur == "kokoro":
     from kokoro import KPipeline
-    p = KPipeline(lang_code="f")
+    p = KPipeline(lang_code="f", repo_id="hexgrad/Kokoro-82M")
     for l in lignes:
         choisir(l, lambda i, l=l: (np.concatenate([np.asarray(r.audio) for r in p(l["texte"], voice="ff_siwis")]), 24000), essais=1)
 else:
