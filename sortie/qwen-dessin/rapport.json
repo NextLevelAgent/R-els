@@ -1,0 +1,72 @@
+[
+ {
+  "id": "01",
+  "texte": "Vous êtes sur un toit. Ça sonne.",
+  "entendu": "Vous êtes sur un toit. Ça sonne.",
+  "accord": 1.0,
+  "prises": 2
+ },
+ {
+  "id": "02",
+  "texte": "Votre client va appeler qui, après ?",
+  "entendu": "Votre client va appeler qui après ?",
+  "accord": 1.0,
+  "prises": 2
+ },
+ {
+  "id": "03",
+  "texte": "Et si un agent IA répondait ?",
+  "entendu": "Et si un agent IA répondait ?",
+  "accord": 1.0,
+  "prises": 2
+ },
+ {
+  "id": "04",
+  "texte": "Bonjour, ici l'assistant automatisé. Je vous écoute.",
+  "entendu": "Bonjour, ici l'assistant automatisé. Je vous écoute.",
+  "accord": 1.0,
+  "prises": 2
+ },
+ {
+  "id": "05",
+  "texte": "L'eau coule du plafond !",
+  "entendu": "l'eau coule du plafond",
+  "accord": 1.0,
+  "prises": 2
+ },
+ {
+  "id": "06",
+  "texte": "C'est urgent, je le note. Votre adresse ?",
+  "entendu": "C'est urgent, je le note. Votre adresse ?",
+  "accord": 1.0,
+  "prises": 2
+ },
+ {
+  "id": "07",
+  "texte": "Douze, rue des Érables.",
+  "entendu": "12. Rue désérable",
+  "accord": 0.57,
+  "prises": 4
+ },
+ {
+  "id": "08",
+  "texte": "Merci. J'avertis l'équipe tout de suite.",
+  "entendu": "Merci. J'avertis l'équipe tout de suite.",
+  "accord": 1.0,
+  "prises": 2
+ },
+ {
+  "id": "09",
+  "texte": "Vous recevez l'essentiel.",
+  "entendu": "Vous recevez l'essentiel.",
+  "accord": 1.0,
+  "prises": 2
+ },
+ {
+  "id": "10",
+  "texte": "On bâtit le vôtre ? Écrivez-nous.",
+  "entendu": "On bâtit le vôtre ? Écrivez-nous !",
+  "accord": 1.0,
+  "prises": 2
+ }
+]
