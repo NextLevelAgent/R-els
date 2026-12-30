@@ -1,0 +1,12 @@
+[
+ {"id":"01","role":"narrateur","texte":"T'es sur un toit. Ça sonne."},
+ {"id":"02","role":"narrateur","texte":"Ton client va appeler qui, après ?"},
+ {"id":"03","role":"narrateur","texte":"Et si un agent IA répondait ?"},
+ {"id":"04","role":"agent","texte":"Bonjour, ici l'assistant automatisé. Je vous écoute."},
+ {"id":"05","role":"client","texte":"L'eau coule du plafond !"},
+ {"id":"06","role":"agent","texte":"C'est urgent, je le note. Votre adresse ?"},
+ {"id":"07","role":"client","texte":"Douze, rue des Érables."},
+ {"id":"08","role":"agent","texte":"Merci. J'avertis l'équipe tout de suite."},
+ {"id":"09","role":"narrateur","texte":"Toi, tu reçois l'essentiel."},
+ {"id":"10","role":"narrateur","texte":"On bâtit le tien ? Écris-nous."}
+]

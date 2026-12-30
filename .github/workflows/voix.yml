@@ -1,0 +1,38 @@
+name: Fabriquer les voix
+# Aucun secret ici, aucune publication : des modèles libres écrivent des fichiers audio
+# dans une branche « voix-<moteur> ».
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [voix/**, .github/workflows/voix.yml]
+permissions:
+  contents: write
+jobs:
+  voix:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        moteur: [kokoro, qwen-preset, qwen-dessin]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -q && sudo apt-get install -yq espeak-ng sox ffmpeg
+      - run: pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -q kokoro==0.7.16 soundfile
+        if: matrix.moteur == 'kokoro'
+      - run: pip install -q qwen-tts==0.1.1 soundfile
+        if: matrix.moteur != 'kokoro'
+      - run: python voix/fabriquer.py ${{ matrix.moteur }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan "voix-${{ matrix.moteur }}"
+          git rm -rfq --cached .
+          git add -f sortie
+          git commit -qm "Essai de voix : ${{ matrix.moteur }}"
+          git push -f origin "voix-${{ matrix.moteur }}"
