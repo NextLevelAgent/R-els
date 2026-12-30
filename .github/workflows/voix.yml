@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        moteur: [serie2-qwen, serie2-chatterbox] # aussi : kokoro, qwen-preset, qwen-dessin
+        moteur: [serie2-chatterbox] # aussi : serie2-qwen, kokoro, qwen-preset, qwen-dessin
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

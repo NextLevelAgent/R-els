@@ -48,6 +48,8 @@ if moteur == "qwen":
             o, hz = m.generate_voice_design(text=texte, instruct=portrait, language="French", max_new_tokens=240)
             garder(f"{nom}-{i}", texte, o[0], hz)
 elif moteur == "chatterbox":
+    charge = torch.load  # les poids publiés visent une carte graphique ; ici tout va au processeur
+    torch.load = lambda *a, **k: charge(*a, **{**k, "map_location": "cpu"})
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
     m = ChatterboxMultilingualTTS.from_pretrained(device=torch.device("cpu"))
     for qui, texte in (("narrateur", NARRATEUR), ("client", CLIENT)):
