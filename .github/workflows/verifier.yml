@@ -1,0 +1,22 @@
+name: Vérifier la connexion
+# Lectures seulement : aucune publication possible ici.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [outils/verifier.mjs, .github/workflows/verifier.yml]
+permissions:
+  contents: read
+jobs:
+  verifier:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: publication
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node outils/verifier.mjs
+        env:
+          INSTAGRAM_JETON: ${{ secrets.INSTAGRAM_JETON }}
+          COMPTE: nextlevelagent.ia
+          ADRESSE_PAGES: https://nextlevelagent.github.io/R-els

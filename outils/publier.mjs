@@ -48,7 +48,7 @@ export async function lotApprouve({ gh, chemin, octets, approbateur }) {
   const runs = (await gh('/actions/workflows/approuver.yml/runs?status=success&event=workflow_dispatch&per_page=50')).workflow_runs ?? [];
   for (const run of runs) {
     const avis = await gh(`/actions/runs/${run.id}/approvals`);
-    const oui = avis.some((a) => a.state === 'approved' && a.user?.login?.toLowerCase() === approbateur.toLowerCase() && a.environments?.some((e) => e.name === 'approbation'));
+    const oui = avis.some((a) => a.state === 'approved' && a.user?.login?.toLowerCase() === approbateur.toLowerCase() && a.environments?.some((e) => e.name?.toLowerCase() === 'approbation'));
     if (!oui) continue;
     const f = await gh(`/contents/${chemin}?ref=${run.head_sha}`).catch(() => null);
     if (f?.content && Buffer.from(f.content, 'base64').equals(octets)) return true;

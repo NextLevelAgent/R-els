@@ -72,6 +72,7 @@ const faux = ({ login = 'InfiniteHoldcoin', state = 'approved', contenu = octets
 const ok = (o) => lotApprouve({ gh: faux(o), chemin: 'lots/a.json', octets, approbateur: 'InfiniteHoldcoin' });
 test('approbation : seulement lui, seulement ce contenu exact', async () => {
   assert.equal(await ok({}), true);
+  assert.equal(await ok({ envNom: 'Approbation' }), true);
   assert.equal(await ok({ login: 'quelquun' }), false);
   assert.equal(await ok({ state: 'rejected' }), false);
   assert.equal(await ok({ envNom: 'publication' }), false);
