@@ -8,6 +8,9 @@ on:
     paths: [voix/**, .github/workflows/voix.yml]
 permissions:
   contents: write
+concurrency:
+  group: voix
+  cancel-in-progress: true
 jobs:
   voix:
     if: github.ref == 'refs/heads/main'
@@ -23,9 +26,9 @@ jobs:
         with: { python-version: "3.12" }
       - run: sudo apt-get update -q && sudo apt-get install -yq espeak-ng sox ffmpeg
       - run: pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-      - run: pip install -q kokoro==0.7.16 soundfile
+      - run: pip install -q kokoro==0.7.16 soundfile librosa faster-whisper==1.2.1
         if: matrix.moteur == 'kokoro'
-      - run: pip install -q qwen-tts==0.1.1 soundfile
+      - run: pip install -q qwen-tts==0.1.1 soundfile faster-whisper==1.2.1
         if: matrix.moteur != 'kokoro'
       - run: python voix/fabriquer.py ${{ matrix.moteur }}
       - run: |

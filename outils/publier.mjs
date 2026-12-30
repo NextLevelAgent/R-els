@@ -65,7 +65,7 @@ export function clientInstagram({ jeton, fetch = globalThis.fetch }) {
     const rep = await fetch(url, init);
     const corps = await rep.json().catch(() => ({}));
     // Le code suffit : le message de Meta peut répéter la requête.
-    if (!rep.ok || corps.error) throw new Refus(`Instagram a refusé (${rep.status}, code ${corps.error?.code ?? 'inconnu'}).`);
+    if (!rep.ok || corps.error) throw new Refus(`Instagram a refusé (${rep.status}, code ${corps.error?.code ?? 'inconnu'}${corps.error?.error_subcode ? `, détail ${corps.error.error_subcode}` : ''}).`);
     return corps;
   };
 }
