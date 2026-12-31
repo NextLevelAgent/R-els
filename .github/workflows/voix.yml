@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        moteur: [serie3-ia-1, serie3-ia-2, serie3-cliente-1, serie3-cliente-2] # aussi : serie2-qwen, serie2-chatterbox, kokoro, qwen-preset, qwen-dessin
+        moteur: [serie3-client-3, serie3-client-4, serie3-client-5] # aussi : serie3-ia-1, serie3-ia-2, serie3-cliente-1, serie3-cliente-2, serie2-qwen, serie2-chatterbox, kokoro, qwen-preset, qwen-dessin
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
