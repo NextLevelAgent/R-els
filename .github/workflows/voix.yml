@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        moteur: [serie2-chatterbox] # aussi : serie2-qwen, kokoro, qwen-preset, qwen-dessin
+        moteur: [serie3-ia-1, serie3-ia-2, serie3-cliente-1, serie3-cliente-2] # aussi : serie2-qwen, serie2-chatterbox, kokoro, qwen-preset, qwen-dessin
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,10 +31,11 @@ jobs:
       - run: pip install -q kokoro==0.9.4 soundfile librosa faster-whisper==1.2.1
         if: matrix.moteur == 'kokoro'
       - run: pip install -q qwen-tts==0.1.1 soundfile faster-whisper==1.2.1
-        if: contains(matrix.moteur, 'qwen')
+        if: contains(matrix.moteur, 'qwen') || startsWith(matrix.moteur, 'serie3')
       - run: |
           case "$MOTEUR" in
             serie2-*) python voix/serie2.py "${MOTEUR#serie2-}" ;;
+            serie3-*) python voix/serie3.py "${MOTEUR#serie3-}" ;;
             *) python voix/fabriquer.py "$MOTEUR" ;;
           esac
         env:
